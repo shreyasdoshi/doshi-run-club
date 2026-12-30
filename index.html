@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7e6">
+<title>Doshi Run Club | New York City Marathon 2027</title>
+<meta name="description" content="Support Shreyas Doshi’s 2027 New York City Marathon fundraiser for NYRR Team for Kids.">
+<link rel="icon" href="drc-smile.svg">
+<style>
+@font-face{font-family:Anton;src:url(anton.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+:root{--paper:#fff7e6;--ink:#102448;--coral:#ff725e;--rule:#10244838}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px Arial,Helvetica,sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{padding:0;background:none;border:none}
+button:focus-visible,a:focus-visible{outline:3px solid #3675ff;outline-offset:3px}
+.mono,button{font:700 12px/1.35 'Courier New',monospace;letter-spacing:.04em;text-transform:uppercase}
+.layout{min-height:100svh;display:flex;flex-direction:column}
+header,main{width:min(92%,1520px);margin:0 auto}
+header,.identity,.race,.colors,.cta,.studio-title,.finish{display:flex;align-items:center}
+header{justify-content:space-between;padding:12px 0;gap:14px;border-bottom:1px solid var(--rule)}
+.identity{gap:11px;font-weight:800;letter-spacing:-.045em;font-size:20px}
+.identity img{width:40px;transform:rotate(-8deg)}
+.identity button{display:grid;place-items:center;min-width:44px;min-height:44px}
+#mural,#glass{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:transparent}
+#mural svg{display:block;width:100%;height:100%;overflow:visible}
+#glass{background:linear-gradient(#a4bed7,#f9cfb6 32%,#263755 70%,#101c31)}
+#glass img,#glass canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+#glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 76%,#071325ba),linear-gradient(90deg,#07132577,transparent 4% 96%,#07132577)}
+#glass small{position:absolute;left:4%;bottom:max(35px,env(safe-area-inset-bottom));color:white;z-index:1;font-size:11px;line-height:1.4;max-width:50%;text-shadow:0 1px 3px #000}
+dialog button{position:absolute;right:4%;bottom:max(20px,env(safe-area-inset-bottom));background:var(--paper);border:1px solid;border-radius:24px;min-height:44px;padding:0 18px;z-index:1}
+body:has(dialog[open]){overflow:hidden}
+body:has(#glass[open]) .layout{opacity:0}
+body:has(dialog[open]) h1 span,body:has(dialog[open]) .belt{animation-play-state:paused}
+.race{gap:12px;text-align:right}
+.race i{height:10px;width:26px;transform:skewX(-26deg);background:repeating-linear-gradient(90deg,var(--coral) 0 6px,transparent 6px 9px)}
+main{display:grid;grid-template-columns:54fr 46fr;gap:3.5vw;padding:24px 0;align-content:center;flex:1}
+.pitch{container-type:inline-size;min-width:0}
+h1{margin:0 0 3cqw;font:400 22.4cqw/.98 Anton,Impact,sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+h1 span{white-space:nowrap;display:block;animation:arrive .65s cubic-bezier(.2,.8,.2,1) both}
+h1 span+span{animation-delay:.12s}
+.story{font-size:clamp(22px,4.9cqw,38px);line-height:1.24;letter-spacing:-.03em;margin:0 0 3.4cqw;text-wrap:balance}
+.story strong,.gift strong{white-space:nowrap;box-shadow:inset 0 -.24em #ff725e66}
+.cta{justify-content:space-between;padding:18px 22px;background:var(--coral);text-decoration:none;font-weight:800;letter-spacing:-.02em;font-size:20px;transition:background .2s,color .2s}
+.cta:hover{background:var(--ink);color:var(--paper)}
+.cta svg{width:22px;transition:transform .2s}
+.cta:hover svg{transform:translate(2px,-2px)}
+.gift{font-size:clamp(17px,3.18cqw,25px);line-height:1.36;margin:3cqw 0 0;letter-spacing:-.015em;text-wrap:balance}
+.heart{width:1.1em;vertical-align:-.15em;fill:var(--coral)}
+.studio{min-width:0;margin:0;display:flex;flex-direction:column}
+.studio-title{justify-content:space-between;padding:0 16px;background:#f3ecdd}
+.studio h2{margin:0;font-size:18px;letter-spacing:-.045em}
+#flip{min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.concept{font-size:10px;line-height:1.3}
+.asterisk{color:var(--coral);font-weight:800}
+.stage{flex:1;display:grid;place-items:center;container-type:size;background:#f3ecdd}
+.photo{display:block;position:relative;overflow:hidden;aspect-ratio:768/924;width:min(100%,83.1cqh);cursor:zoom-in;filter:drop-shadow(0 8px 6px #14244722)}
+.photo[hidden]{display:none}
+.photo img{display:block;pointer-events:none;position:absolute;top:0;width:200%;height:auto;transition:transform .45s cubic-bezier(.2,.75,.25,1)}
+.photo[aria-pressed=true]{cursor:zoom-out}
+/* The two prints sit at different heights in the same photograph. */
+.front img{left:0;transform-origin:27% 35%}
+.back img{left:-100%;transform-origin:74% 47.5%}
+.front[aria-pressed=true] img{transform:translate(-2%,15%) scale(3.25)}
+.back[aria-pressed=true] img{transform:translate(1%,2.5%) scale(2.1)}
+.finish{padding-top:4px;justify-content:space-between;gap:10px}
+.colors button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.colors button:before{content:"";width:21px;height:21px;border:1px solid #8886;border-radius:50%;background:var(--swatch)}
+.colors button[aria-pressed=true]:before{outline:1.5px solid currentColor;outline-offset:3px}
+.tape{overflow:hidden;background:var(--ink);color:var(--paper);display:flex;align-items:center}
+.belt,.lap{display:flex;align-items:center;width:max-content;flex:none}
+.belt{animation:run 32s linear infinite}
+.lap{font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.035em;text-transform:uppercase}
+.lap i{color:var(--coral);font:normal bold 26px Arial;padding:0 25px}
+#motion{background:var(--ink);color:var(--paper);width:56px;flex:none;min-height:52px;border-right:1px solid #fff7e655;z-index:1;font-size:16px}
+.paused .belt{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+@keyframes arrive{from{opacity:0;transform:translateX(-28px) skew(-10deg)}}
+@media(max-width:830px){
+ header{padding:14px 0}.identity{font-size:16px;gap:7px}.identity img{width:32px}
+ .race{font-size:10px;max-width:136px}.race i{display:none}
+ main{display:flex;flex-direction:column;padding:20px 0;gap:17px;align-items:stretch;max-width:610px}
+ h1{font-size:min(21.6cqw,104px);margin:0 0 18px;line-height:1.04}
+ .story{margin-bottom:18px;text-wrap:pretty}.gift{margin:16px 0 8px}
+ .stage{container-type:normal;flex:none}
+ .photo{width:min(100%,380px)}
+ .studio-title{padding:0 12px}
+ .lap{font-size:18px}
+}
+@media(max-width:370px){.identity{max-width:119px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#motion,#mural,#glass{display:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <header>
+    <div class="identity"><img src="drc-smile.svg" alt="">Doshi Run Club</div>
+    <div class="race mono"><i></i>New York City Marathon / 2027</div>
+  </header>
+  <main>
+    <section class="pitch">
+      <h1><span>Welcome to</span> <span>the DRC!</span></h1>
+      <div class="appeal">
+        <p class="story">I’m raising <strong>$4,000</strong> for NYRR Team&nbsp;for&nbsp;Kids. Your gift helps kids run for free.</p>
+        <a class="cta" href="https://donations.nyrr.org/donations/new?fundraiser=ce159a0cdf0e5bc1df11" rel="noreferrer">Donate on NYRR <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 20 4M4 4h16v16" stroke="currentColor" fill="none" stroke-width="2.6"/></svg></a>
+        <p class="gift">Give <strong>over $250</strong> and I’ll send you DRC gear to say&nbsp;thanks. Any amount makes you part of the club&nbsp;<svg class="heart" viewBox="0 0 24 24" role="img" aria-label="heart"><path d="M12 22C10 20 1 14 1 8a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 6-9 12-11 14Z"/></svg></p>
+      </div>
+    </section>
+    <figure class="studio" aria-labelledby="hoodie-title" aria-describedby="hoodie-note">
+      <div class="studio-title">
+        <h2 id="hoodie-title">The club hoodie<span class="asterisk">*</span></h2>
+        <button id="flip">View back</button>
+      </div>
+      <div class="stage">
+        <button class="photo front" aria-label="Zoom front print" aria-pressed="false">
+          <img src="club-heather.webp" alt="XX smile between the drawstrings" width="1536" height="924">
+        </button>
+        <button class="photo back" aria-label="Zoom back print" aria-pressed="false" hidden>
+          <img src="club-heather.webp" alt="Six rippling rows of Welcome to the DRC below the hood" width="1536" height="924">
+        </button>
+      </div>
+      <figcaption class="finish">
+        <span class="concept" id="hoodie-note"><span class="asterisk">*</span> This hoodie is a concept. The final design and type of apparel may change.</span>
+        <div class="colors" role="group" aria-label="Preview color">
+          <button aria-label="Heather grey" title="Heather grey" style="--swatch:#b9b8ba" data-src="club-heather.webp" aria-pressed="true"></button>
+          <button aria-label="Washed black" title="Washed black" style="--swatch:#282827" data-src="club-black.webp" aria-pressed="false"></button>
+          <button aria-label="Bone" title="Bone" style="--swatch:#ede6d7" data-src="club-bone.webp" aria-pressed="false"></button>
+        </div>
+      </figcaption>
+    </figure>
+  </main>
+  <footer class="tape">
+    <button id="motion" aria-label="Pause moving text">Ⅱ</button>
+    <div class="belt" aria-hidden="true"><div class="lap">Staten Island<i>→</i>Brooklyn<i>→</i>Queens<i>→</i>Manhattan<i>→</i>The Bronx<i>→</i>Central Park<i>✳</i>Doshi Run Club<i>✳</i></div></div>
+  </footer>
+</div>
+<script>
+const $ = selector => document.querySelector(selector);
+const photos = document.querySelectorAll(".photo");
+const colors = document.querySelectorAll(".colors button");
+$("#flip").onclick = () => {
+  for (const photo of photos) {
+    photo.hidden = !photo.hidden;
+    photo.setAttribute("aria-pressed",false);
+  }
+  $("#flip").textContent = $(".front").hidden ? "View front" : "View back";
+};
+for (const photo of photos) {
+  photo.onpointerenter = event => {
+    if (event.pointerType === "mouse") photo.setAttribute("aria-pressed",true);
+  };
+  photo.onpointerleave = event => {
+    if (event.pointerType === "mouse") photo.setAttribute("aria-pressed",false);
+  };
+  photo.onclick = () => photo.setAttribute("aria-pressed",photo.getAttribute("aria-pressed") !== "true");
+}
+for (const color of colors) {
+  color.onclick = () => {
+    colors.forEach(other => other.setAttribute("aria-pressed",other===color));
+    photos.forEach(photo => photo.querySelector("img").src=color.dataset.src);
+  };
+}
+$(".belt").append($(".lap").cloneNode(true));
+$("#motion").onclick=()=>{
+  const paused=$(".tape").classList.toggle("paused");
+  $("#motion").textContent=paused?"▶":"Ⅱ";
+  $("#motion").setAttribute("aria-label",paused?"Play moving text":"Pause moving text");
+};
+</script>
+<script>
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && window.HTMLDialogElement) {
+  const intro = document.createElement("script");
+  intro.src = new URLSearchParams(location.search).get("intro") === "mural" ? "mural.js" : "glass.js";
+  document.body.append(intro);
+}
+</script>
+</body>
+</html>

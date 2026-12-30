@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 222" role="img" aria-labelledby="title">
+  <title id="title">Doshi Run Club — XX smile</title>
+  <g fill="none" stroke="#11110f">
+    <path stroke-width="24" stroke-linecap="round" d="M65 28Q89 47 109 75M109 25Q85 55 64 73M189 29Q210 51 235 72M232 23Q211 53 191 75"/>
+    <g transform="translate(150 64)" stroke-width="6.1" stroke-linejoin="round">
+      <path transform="rotate(61)" d="M-7 122h5q10 0 10 10v5q0 10-10 10h-5z"/>
+      <path transform="rotate(49.5)" d="M-8 130a8 8 0 0 1 16 0v9a8 8 0 0 1-16 0z"/>
+      <path transform="rotate(38.5)" d="M7 129c0-10-15-10-15-1 0 8 16 5 16 13 0 9-16 9-16-1"/>
+      <path transform="rotate(27.5)" d="M-7.5 119v31M7.5 119v31M-7.5 134H7.5"/>
+      <path transform="rotate(19.5)" d="M0 119v31"/>
+      <path transform="rotate(7)" d="M-7 150v-28h8a7 7 0 0 1 0 14h-8m7 0 9 13"/>
+      <path transform="rotate(-4)" d="M-7.5 119v21a7.5 7.5 0 0 0 15 0v-21"/>
+      <path transform="rotate(-15.5)" stroke-width="5.4" d="M-8 150v-28h1l14 25h1v-28"/>
+      <path transform="rotate(-30)" d="M8 131v-1a8 8 0 0 0-16 0v9a8 8 0 0 0 16 0v-1"/>
+      <path transform="rotate(-40)" d="M-6 119v28H8"/>
+      <path transform="rotate(-50)" d="M-7.5 119v21a7.5 7.5 0 0 0 15 0v-21"/>
+      <path transform="rotate(-61)" stroke-width="5.4" d="M-7 122H1a6 6 0 0 1 0 12h-8H2a6.5 6.5 0 0 1 0 13h-9z"/>
+    </g>
+  </g>
+</svg>
